@@ -27,6 +27,7 @@
       "neovide"
       "nvim"
       "zed"
+      "tailscale"
 
       "garbage-collection"
       "store"
@@ -115,6 +116,23 @@
       format = "ssh";
       key = "/home/marci/.ssh/id_signing";
       signByDefault = true;
+    };
+
+    programs.ssh = {
+      enable = true;
+      settings = {
+        "homelab" = {
+          HostName = "homelab";
+          Port = 2173;
+          User = "marci";
+        };
+      };
+      extraConfig = ''
+        Host homelab
+          HostName homelab 
+          Port 2173
+          User marci
+      '';
     };
   };
 }
