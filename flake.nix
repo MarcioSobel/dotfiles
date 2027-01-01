@@ -1,17 +1,8 @@
 {
   description = "my nixos flake :3";
 
-  outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-lib.follows = "nixpkgs";
-    import-tree.url = "github:denful/import-tree";
-    den.url = "github:denful/den";
-    flake-parts = {
-      inputs.nixpkgs-lib.follows = "nixpkgs-lib";
-      url = "github:hercules-ci/flake-parts";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -46,5 +37,36 @@
   nixConfig = {
     extra-substituters = ["https://noctalia.cachix.org"];
     extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+  };
+
+  outputs = inputs @ {
+    nixpkgs,
+    home-manager,
+    ...
+  }: let
+    lib = nixpkgs.lib;
+
+    use = names:
+      map (name: let
+        m = import ./modules/${name}.nix;
+        unknown = lib.subtractLists ["nixos" "hm"] (lib.attrNames m);
+      in
+        assert lib.assertMsg (unknown == [])
+        "modules/${name}.nix: unknown attribute(s) ${toString unknown}, expected only `nixos` and `hm`"; {
+          key = "modules/${name}";
+          imports = lib.optional (m ? nixos) m.nixos;
+          home-manager.users.marci.imports = lib.optional (m ? hm) m.hm;
+        })
+      names;
+
+    mkHost = name:
+      lib.nixosSystem {
+        specialArgs = {inherit inputs use;};
+        modules = [home-manager.nixosModules.home-manager ./hosts/${name}/configuration.nix];
+      };
+  in {
+    nixosConfigurations = {
+      desktop = mkHost "desktop";
+    };
   };
 }
