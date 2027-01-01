@@ -40,9 +40,6 @@
           };
         in [
           zenMods.betterUnloadedTabs
-          zenMods.cleanedURLBar
-          zenMods.floatingStatusBar
-          zenMods.noHighlightSplit
         ];
 
         settings = {
@@ -78,21 +75,9 @@
             container = containers.personal.id;
 
             pins = {
-              "Proton Pass" = {
-                url = "https://pass.proton.me/";
-                position = 201;
-              };
-              "Proton Mail" = {
-                url = "https://mail.proton.me/";
-                position = 202;
-              };
-              "Ente Auth" = {
-                url = "https://auth.ente.io/auth";
-                position = 203;
-              };
               "WhatsApp" = {
                 url = "https://web.whatsapp.com/";
-                position = 204;
+                position = 201;
               };
             };
           };
