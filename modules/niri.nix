@@ -26,14 +26,13 @@
     ...
   }: {
     imports = [
-      inputs.niri.homeModules.niri
+      inputs.niri.homeModules.config
       inputs.niri.homeModules.stylix
     ];
 
     services.awww.enable = true;
 
     programs.niri = {
-      enable = true;
       package = pkgs.niri;
       settings = {
         blur = {
