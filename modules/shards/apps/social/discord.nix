@@ -13,10 +13,10 @@
         enable = true;
         discord = {
           # NOTE: discord screenshare is broken at current commit.
-          enable = true;
-          vencord.enable = true;
-          openASAR.enable = true;
-          krisp.enable = true;
+          # enable = true;
+          # vencord.enable = true;
+          # openASAR.enable = true;
+          # krisp.enable = true;
         };
 
         config = {

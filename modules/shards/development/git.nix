@@ -1,4 +1,4 @@
-{lib, ...}: {
+{
   shards.development.git = {host}: {
     nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [git];
@@ -13,14 +13,10 @@
       programs.git = {
         enable = true;
         settings = {
-          user =
-            {
-              name = "Márcio Sobel";
-              email = "marciosobel@proton.me";
-            }
-            // lib.optionalAttrs (host.gitSigningKey != null) {
-              signingKey = host.gitSigningKey;
-            };
+          user = {
+            name = "Márcio Sobel";
+            email = "marciosobel@proton.me";
+          };
 
           core = {
             compression = 9;
@@ -36,7 +32,7 @@
           };
 
           commit = {
-            gpgSign = host.gitSigningKey != null;
+            gpgSign = false;
             verbose = true;
           };
 
