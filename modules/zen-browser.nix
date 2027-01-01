@@ -72,46 +72,39 @@
         spacesForce = true;
         spaces = {
           personal = {
-            id = "de7d131e-3288-4f6d-be4c-98fe7b93b452";
             name = "euu :3";
             position = 1000;
             icon = zenIcon "heart";
             container = containers.personal.id;
+
+            pins = {
+              "Proton Pass" = {
+                url = "https://pass.proton.me/";
+                position = 201;
+              };
+              "Proton Mail" = {
+                url = "https://mail.proton.me/";
+                position = 202;
+              };
+              "Ente Auth" = {
+                url = "https://auth.ente.io/auth";
+                position = 203;
+              };
+              "WhatsApp" = {
+                url = "https://web.whatsapp.com/";
+                position = 204;
+              };
+            };
           };
         };
 
         pinsForce = true;
         pins = {
           "TIDAL" = {
-            id = "e5c33780-4888-4a16-85e7-a011a3cdd2c6";
             url = "https://tidal.com/";
             isEssential = true;
             container = containers.personal.id;
             position = 100;
-          };
-          "Proton Pass" = {
-            id = "62a365f0-ce35-49b1-a49a-da7463b7ac98";
-            url = "https://pass.proton.me/";
-            workspace = spaces.personal.id;
-            position = 201;
-          };
-          "Proton Mail" = {
-            id = "be358c6a-d206-4e5d-b6af-a26edecbc767";
-            url = "https://mail.proton.me/";
-            workspace = spaces.personal.id;
-            position = 202;
-          };
-          "Ente Auth" = {
-            id = "811914db-f4f8-4436-9081-1d074134566c";
-            url = "https://auth.ente.io/auth";
-            workspace = spaces.personal.id;
-            position = 203;
-          };
-          "WhatsApp" = {
-            id = "13f437da-1564-4ba4-99dc-dd96da61c6fc";
-            url = "https://web.whatsapp.com/";
-            workspace = spaces.personal.id;
-            position = 204;
           };
         };
       };
