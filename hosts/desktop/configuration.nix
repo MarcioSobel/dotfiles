@@ -111,7 +111,8 @@
     };
 
     programs.git.signing = {
-      key = "00A753037271B008";
+      format = "ssh";
+      key = "/home/marci/.ssh/id_signing";
       signByDefault = true;
     };
   };

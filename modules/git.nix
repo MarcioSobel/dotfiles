@@ -4,10 +4,7 @@
   };
 
   hm = {pkgs, ...}: {
-    home.packages = [
-      pkgs.git-credential-manager
-      pkgs.delta
-    ];
+    home.packages = [pkgs.delta];
 
     home.shellAliases = {
       gs = "git status --short";
@@ -71,14 +68,11 @@
           conflictStyle = "zdiff3";
         };
 
-        credential = {
-          helper = "manager";
-          credentialStore = "gpg";
+        url = {
+          "git@github.com:marciosobel/".insteadOf = "me:";
+          "git@github.com:".insteadOf = "gh:";
+          "git@codeberg.org:".insteadOf = "cb:";
         };
-
-        url."https://github.com/marciosobel/".insteadOf = "me:";
-        url."https://github.com/".insteadOf = "gh:";
-        url."ssh://git@codeberg.org/".insteadOf = "cb:";
 
         push.autoSetupRemote = true;
         branch.sort = "-committerdate";
