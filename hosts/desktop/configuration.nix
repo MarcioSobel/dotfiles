@@ -52,6 +52,7 @@
       "obsidian"
       "discord"
       "telegram"
+      "proton-vpn"
     ];
 
   networking.hostName = "desktop";
