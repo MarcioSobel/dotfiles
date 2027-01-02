@@ -69,6 +69,7 @@
   in {
     nixosConfigurations = {
       desktop = mkHost "desktop";
+      homelab = mkHost "homelab";
     };
   };
 }
