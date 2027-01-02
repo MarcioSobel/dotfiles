@@ -1,5 +1,12 @@
 {
-  # nvf-based config; this is the full editor, always enabled.
+  nixos = {pkgs, ...}: {
+    environment.systemPackages = with pkgs; [
+      neovim
+      nil
+      alejandra
+    ];
+  };
+
   hm = {
     inputs,
     lib,
@@ -7,10 +14,10 @@
     ...
   }: {
     imports = [inputs.nvf.homeModules.default];
+    home.shellAliases.v = "nvim";
 
     programs.nvf = {
       enable = true;
-      defaultEditor = true;
       settings = {
         vim = {
           keymaps = [

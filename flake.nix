@@ -47,11 +47,14 @@
         unknown = lib.subtractLists ["nixos" "hm"] (lib.attrNames m);
       in
         assert lib.assertMsg (unknown == [])
-        "modules/${name}.nix: unknown attribute(s) ${toString unknown}, expected only `nixos` and `hm`"; {
-          key = "modules/${name}";
-          imports = lib.optional (m ? nixos) m.nixos;
-          home-manager.users.marci.imports = lib.optional (m ? hm) m.hm;
-        })
+        "modules/${name}.nix: unknown attribute(s) ${toString unknown}, expected only `nixos` and `hm`";
+          {
+            key = "modules/${name}";
+            imports = lib.optional (m ? nixos) m.nixos;
+          }
+          // lib.optionalAttrs (m ? hm) {
+            home-manager.users.marci.imports = [m.hm];
+          })
       names;
 
     mkHost = name:

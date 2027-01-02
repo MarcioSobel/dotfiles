@@ -16,8 +16,7 @@ the configuration can be found in the [`modules`](./modules) and
 
 - [`modules/`](./modules): the modules each host uses. if you want to change or
   yank some setting, it's probably there.
-- [`hosts/`](./hosts): the configuration for each of my machines. `hardware.nix`
-  has the contents of the auto-generated `hardware-configuration.nix` file.
+- [`hosts/`](./hosts): the configuration for each of my machines.
 
 for this configuration, i have a simple `use` function that will import modules
 by name. this allows for a module depending on another, and for the mix of both

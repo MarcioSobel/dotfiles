@@ -1,4 +1,8 @@
 {
+  nixos = {
+    programs.fish.enable = true;
+  };
+
   hm = {pkgs, ...}: {
     home.packages = with pkgs; [
       any-nix-shell # compatibility for `nix run` and `nix-shell`

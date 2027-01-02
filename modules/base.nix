@@ -5,8 +5,15 @@
     ...
   }: {
     boot.loader = {
-      systemd-boot.enable = true;
+      # systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
+      grub = {
+        enable = true;
+        device = "nodev";
+        efiSupport = true;
+        useOSProber = true;
+        configurationLimit = 15;
+      };
     };
 
     nixpkgs.config.allowUnfree = true;
@@ -30,30 +37,10 @@
 
     nix.settings.experimental-features = ["nix-command" "flakes"];
 
-    users.users.marci = {
-      isNormalUser = true;
-      description = "marci";
-      extraGroups = ["wheel" "networkmanager"];
-      shell = pkgs.fish;
-    };
-
-    programs.fish.enable = true;
-
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
       extraSpecialArgs = {inherit inputs;};
     };
-
-    system.stateVersion = "25.11"; # Did you read the comment?
-  };
-
-  hm = {pkgs, ...}: {
-    home.stateVersion = "25.11"; # Please read the comment before changing.
-
-    home.packages = with pkgs; [
-      ente-auth
-      proton-pass
-    ];
   };
 }

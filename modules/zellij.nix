@@ -2,7 +2,7 @@
   hm = {
     home.shellAliases = {
       z = "zellij";
-      za = "zellij attach";
+      za = "zellij attach --create";
     };
 
     programs.zellij = {
