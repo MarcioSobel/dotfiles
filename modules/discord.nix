@@ -5,9 +5,14 @@
     programs.nixcord = {
       enable = true;
       discord.electron = {
-        enable = true;
+        enable = false;
         clientMod = "vencord";
         krisp.enable = true;
+      };
+
+      discord.phoenix = {
+        enable = true;
+        clientMod = "sunbird";
       };
 
       config = {
@@ -38,6 +43,22 @@
           voiceDownload.enable = true;
           volumeBooster.enable = true;
           whoReacted.enable = true;
+        };
+
+        plugins.sunbird = {
+          anonymise-file-names.enable = true;
+          blur-nsfw.enable = true;
+          clear-urls.enable = true;
+          fakenitro.enable = true;
+          gif-paste.enable = true;
+          no-f1.enable = true;
+          pin-dms.enable = true;
+          spotify-tweaks = {
+            enable = true;
+            freeListenAlong = true;
+          };
+          valid-user.enable = true;
+          who-reacted.enable = true;
         };
       };
     };
