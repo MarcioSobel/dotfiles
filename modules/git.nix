@@ -13,7 +13,7 @@
       "gc!" = "git commit --amend";
       "gc!!" = "git commit --amend --no-edit";
       gp = "git push";
-      "gp!" = "git push --force";
+      "gp!" = "git push --force-with-lease";
     };
 
     programs.git = {
