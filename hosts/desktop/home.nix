@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  ...
+}: {
   home.packages = with pkgs; [
     ente-auth
     proton-pass
@@ -61,6 +65,7 @@
 
     ssh = {
       enable = true;
+      enableDefaultConfig = false;
       settings = {
         "homelab" = {
           HostName = "homelab";
@@ -68,6 +73,27 @@
           User = "marci";
         };
       };
+    };
+  };
+
+  services.syncthing = {
+    enable = true;
+    overrideDevices = true;
+    overrideFolders = true;
+    settings = {
+      devices.homelab.id = "5RQIVQG-E2NRJEB-YCSBR6A-JGPCGB5-OA3L7PR-SSUMHTG-JBBV4U6-65WVEAC";
+      folders.obsidian-marci = {
+        path = "${config.xdg.userDirs.documents}/obsidian/personal";
+        devices = ["homelab"];
+        ignorePatterns = [
+          "/.obsidian/app.json"
+          "/.obsidian/appearance.json"
+          "/.obsidian/snippets/Stylix Config.css"
+          "/.obsidian/workspace.json"
+        ];
+      };
+      options.urAccepted = -1;
+      gui.theme = "black";
     };
   };
 

@@ -7,39 +7,16 @@
       vaults."${vaultsPath}/personal".enable = true;
       defaultSettings = {
         app = {
-          zoomLevel = 120;
+          attachmentFolderPath = "attachments";
+          newFileLocation = "current";
+          alwaysUpdateLinks = true;
+          spellcheck = false;
+          trashOption = "local";
+        };
+        appearance = {
+          nativeMenus = false;
           showRibbon = false;
         };
-
-        corePlugins = [
-          "file-explorer"
-          "global-search"
-          "switcher"
-          "graph"
-          "backlink"
-          "canvas"
-          "outgoing-link"
-          "tag-pane"
-          "properties"
-          "page-preview"
-          "daily-notes"
-          "templates"
-          "note-composer"
-          "command-palette"
-          "editor-status"
-          "bookmarks"
-          "outline"
-          "word-count"
-          "file-recovery"
-          "bases"
-          "webviewer"
-          {
-            name = "templates";
-            settings = {
-              folder = "templates";
-            };
-          }
-        ];
       };
     };
   };
