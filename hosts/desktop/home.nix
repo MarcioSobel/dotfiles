@@ -10,6 +10,7 @@
     telegram-desktop
     heroic
     prismlauncher
+    protonplus
 
     dragon-drop
     mpv
