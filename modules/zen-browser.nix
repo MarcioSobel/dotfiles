@@ -45,6 +45,8 @@
         settings = {
           "media.videocontrols.picture-in-picture.video-toggle.enabled" = false;
           "browser.tabs.hoverPreview.enabled" = true;
+          "browser.translations.enable" = false;
+          "browser.translations.automaticallyPopup" = false;
 
           "zen.urlbar.behavior" = "float";
           "zen.workspaces.separate-essentials" = false;
