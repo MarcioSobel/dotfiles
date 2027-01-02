@@ -94,6 +94,17 @@
             ];
             block-out-from = "screencast";
           }
+          {
+            matches = [
+              {
+                app-id = "^zen-beta$";
+                title = "Little Zen$";
+              }
+            ];
+            open-floating = true;
+            default-column-width = {proportion = 0.5;};
+            default-window-height = {proportion = 0.7;};
+          }
         ];
 
         layer-rules = [
