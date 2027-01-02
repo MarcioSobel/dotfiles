@@ -30,6 +30,8 @@
     tailscale.enable = true;
   };
 
+  sops.age.keyFile = "/home/marci/.config/sops/age/keys.txt";
+
   imports =
     [./hardware.nix]
     ++ use [
@@ -37,6 +39,8 @@
       "fonts"
       "stylix"
       "xdg"
+      "sops"
+      "system-optimizations"
 
       "niri"
       "noctalia"
@@ -52,15 +56,12 @@
       "zed"
       "lsd"
 
-      "system-optimizations"
-
       "gamemode"
       "steam"
 
       "davinci-resolve"
       "obs"
       "opentabletdriver"
-
       "zen-browser"
       "fastfetch"
       "cava"
